@@ -72,7 +72,7 @@ for sid, val in [('stat-card-students', '600'), ('stat-card-rating', '4.9'), ('s
 # class card: 바이브코딩 → 유튜브 자동화
 card = s.find(id='class-card-vibe-coding-class'); card['id'] = 'class-card-youtube-automation-class'
 img = card.find('img'); img['alt'] = '유튜브 자동화 마스터반'
-img['src'] = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80'
+img['src'] = 'img/yt-automation.webp'
 for sp in card.find_all('span'):
     if sp.string and sp.string.strip() == '초급-상급': sp.string = '초급'
     if sp.string and '총 10강' in sp.string: sp.string = '4주 VOD + 과제 피드백'
