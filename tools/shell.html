@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>딩마녀의 디자인 클래스</title>
+<meta name="claude:search" content="딩마녀의 디자인 클래스 사이트를 그대로 옮긴 수정본입니다. 디자이너 소개, 사용 툴, 정규과정 강의와 커리큘럼 팝업, 수강생 후기, 무료특강 대기 신청, 뉴스레터, 자주 묻는 질문, 협업 문의와 디자인 의뢰 폼으로 구성됩니다. 흰 바탕에 보라색 포인트를 쓴 강의 랜딩 페이지입니다.">
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(fonts/PretendardVariable.woff2) format("woff2-variations");font-weight:45 920;font-display:swap}
+/*SITECSS*/
+</style>
+<style>
+/* 추가 수정분 */
+.dw-hero-witch{position:absolute;right:max(5vw,24px);top:50%;width:clamp(220px,30vw,440px);height:auto;margin-top:calc(clamp(220px,30vw,440px)*-.55);z-index:5;pointer-events:none;filter:drop-shadow(0 26px 30px rgb(88 0 150/.22));animation:dwhero 6s ease-in-out infinite}
+@keyframes dwhero{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+@media(max-width:1023px){.dw-hero-witch{width:clamp(150px,30vw,260px);top:auto;bottom:40px;margin-top:0;right:16px}}
+@media(max-width:640px){.dw-hero-witch{width:130px;bottom:24px;right:8px;opacity:.95}}
+.dw-chat-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.dw-pw{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.3);color:#fff;font-size:13px;font-weight:600}.dw-pw b{color:#FEF08A;font-weight:800;letter-spacing:.04em}
+#free-class-section{border-top:1px solid #53297f}
+html{scroll-behavior:smooth}
+#main-header.dw-scrolled{background:rgb(255 255 255/.9);backdrop-filter:blur(12px);border-bottom-color:rgb(226 232 240/.8);box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.dw-req-btn{padding:10px 18px;border-radius:12px;background:#580096;color:#fff;font-size:14px;font-weight:700;cursor:pointer;border:0;transition:background .2s,transform .2s;white-space:nowrap}
+.dw-req-btn:hover{background:#48007d;transform:translateY(-1px)}
+.dw-req-sm{padding:8px 12px;font-size:12px;border-radius:10px}
+.dw-mobile{position:fixed;top:80px;left:12px;right:12px;z-index:60;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 20px 40px -20px rgb(40 0 80/.35);padding:8px;display:none}
+.dw-mobile.open{display:block}.dw-mobile button{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:10px;font-weight:600;color:#334155;background:none;border:0;font-size:15px;cursor:pointer}.dw-mobile button:hover{background:#faf5ff;color:#580096}
+.dw-rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.dw-rv.dw-in{opacity:1;transform:none}
+.dw-faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.dw-faq-a>.dw-faq-in{overflow:hidden;padding:0 24px;display:flex;gap:12px;font-size:14px;line-height:1.75;color:#475569}
+.dw-open .dw-faq-a{grid-template-rows:1fr}.dw-open .dw-faq-a>.dw-faq-in{padding:0 24px 22px}
+.dw-faq-in p{margin:0 0 6px}.dw-faq-in a{color:#580096;text-decoration:underline;word-break:break-all}
+.dw-a{color:#580096;font-weight:900;flex:none}
+.dw-open .lucide-chevron-down{transform:rotate(180deg)}
+.dw-msg{margin:10px 0 0;font-size:13px;color:#580096;font-weight:600;min-height:1.2em;text-align:center}
+.dw-free{position:relative;padding:96px 16px;background:#fff;border-top:1px solid rgb(226 232 240/.8);overflow:hidden}
+.dw-free-glow{position:absolute;top:50%;left:50%;width:760px;height:320px;translate:-50% -50%;background:rgb(243 232 255/.6);border-radius:50%;filter:blur(120px);pointer-events:none}
+.dw-free-wrap{position:relative;max-width:1024px;margin:0 auto}
+.dw-free-head{text-align:center;margin-bottom:40px}
+.dw-free-badge{display:inline-block;padding:6px 14px;border-radius:999px;background:#faf5ff;border:1px solid #e9d4ff;color:#580096;font-size:12px;font-weight:800;letter-spacing:.06em}
+.dw-free-head h2{margin:14px 0 0;font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.03em;color:#0f172b}
+.dw-free-head p{margin:12px 0 0;color:#64748b;font-size:16px}.dw-free-head b{color:#580096}
+.dw-free-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:28px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 25px 50px -12px rgb(40 0 80/.12);background:#fff}
+.dw-free-info{position:relative;background:linear-gradient(135deg,#8b5cf6,#7c3aed 45%,#580096);color:#fff;padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow:hidden}
+.dw-free-info::before{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgb(255 255 255/.18);filter:blur(30px)}
+.dw-free-witch{position:relative;width:min(220px,70%);align-self:center;filter:drop-shadow(0 10px 14px rgb(40 0 80/.35));animation:dwfloat 4s ease-in-out infinite}
+@keyframes dwfloat{50%{transform:translateY(-8px) rotate(2deg)}}
+.dw-free-info ul{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:700;font-size:15px}.dw-free-info li span{color:#fef08a;margin-right:8px}
+.dw-free-form{padding:36px 32px;display:grid;gap:16px;align-content:center}
+.dw-free-form label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#1e293b}
+.dw-req{color:#ef4444}
+.dw-free-form input[type=text],.dw-free-form input[type=tel]{width:100%;padding:13px 16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font:inherit;font-size:15px;color:#0f172b;transition:border-color .2s,box-shadow .2s}
+.dw-free-form input:focus{outline:none;border-color:#580096;background:#fff;box-shadow:0 0 0 3px rgb(147 51 234/.15)}
+.dw-check{display:flex!important;align-items:center;gap:8px;font-weight:500!important;color:#475569!important}.dw-check input{width:18px;height:18px;accent-color:#580096}
+.dw-free-form button{margin-top:4px;padding:15px;border-radius:14px;border:0;background:#580096;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:background .2s}.dw-free-form button:hover{background:#48007d}
+@media(max-width:760px){.dw-free-card{grid-template-columns:1fr}.dw-free{padding:72px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dw-rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"><!--BODY--></div>
+<div class="dw-mobile" id="dw-mobile"><button data-go="class">강의</button><button data-go="free-class-section">무료특강</button><button data-go="collaboration-inquiry-section">의뢰문의</button><button data-go="request">디자인 의뢰하기</button></div>
+<div id="dw-modal-host"></div>
+<!--MODALS-->
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hd=$('#main-header');
+const onS=()=>hd&&hd.classList.toggle('dw-scrolled',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
+const go=id=>{const t=document.getElementById(id);if(t)t.scrollIntoView({behavior:red?'auto':'smooth',block:'start'})};
+const pickCat=name=>{const b=document.getElementById('inquiry-category-btn-'+name);if(b)b.click()};
+const goReq=()=>{pickCat('디자인 의뢰');go('collaboration-inquiry-section')};
+$('#header-logo-btn')?.addEventListener('click',()=>scrollTo({top:0,behavior:red?'auto':'smooth'}));
+$('#nav-link-class')?.addEventListener('click',()=>go('class'));
+$('#nav-link-free')?.addEventListener('click',()=>go('free-class-section'));
+$('#nav-link-inquiry')?.addEventListener('click',()=>go('collaboration-inquiry-section'));
+$('#nav-link-request')?.addEventListener('click',goReq);
+$('#mobile-request-btn')?.addEventListener('click',goReq);
+const mm=$('#dw-mobile');
+$('#mobile-menu-toggle-btn')?.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mm.classList.remove('open');b.dataset.go==='request'?goReq():go(b.dataset.go)}));
+$('#back-to-top-btn')?.addEventListener('click',()=>scrollTo({top:0,behavior:red?'auto':'smooth'}));
+
+// reveal: elements the original animated in
+const rv=$$('#root main [style*="opacity"]').concat($$('.dw-rv'));
+rv.forEach(e=>{e.removeAttribute('style');if(e.offsetHeight<innerHeight*.9||e.classList.contains('dw-rv'))e.classList.add('dw-rv')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('dw-in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -60px 0px'});
+rv.filter(e=>e.classList.contains('dw-rv')).forEach(e=>io.observe(e));
+
+// stats count-up
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,raw=el.dataset.count;
+ if(red||!/^[\d.]+$/.test(raw)){el.textContent=raw;return}const t=parseFloat(raw),dec=raw.includes('.'),t0=performance.now();
+ const f=n=>{const k=Math.min(1,(n-t0)/1600),v=t*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(1):Math.round(v);if(k<1)requestAnimationFrame(f);else el.textContent=raw};requestAnimationFrame(f)}),{threshold:.5});
+$$('[data-count]').forEach(e=>{e.textContent=/^[\d.]+$/.test(e.dataset.count)?(e.dataset.count.includes('.')?'0.0':'0'):e.dataset.count;co.observe(e)});
+
+// reviews marquee controls
+const rvSec=$('#review'),track=rvSec?.querySelector('.animate-marquee-left'),scroller=track?.parentElement,pp=$('#review-play-pause-btn');
+let paused=false;
+pp?.addEventListener('click',()=>{paused=!paused;track.style.animationPlayState=paused?'paused':'';pp.title=paused?'슬라이드 재생':'슬라이드 일시정지';const t=[...pp.childNodes].find(n=>n.nodeType===3&&n.textContent.trim())||pp.querySelector('span');if(t)t.textContent=paused?'재생':'일시정지'});
+const nudge=d=>{paused=true;if(track)track.style.animationPlayState='paused';scroller.scrollBy({left:d*420,behavior:'smooth'})};
+$('#review-scroll-left-btn')?.addEventListener('click',()=>nudge(-1));
+$('#review-scroll-right-btn')?.addEventListener('click',()=>nudge(1));
+
+// FAQ
+$$('[id^="faq-item-"]').forEach(it=>it.querySelector('button').addEventListener('click',()=>it.classList.toggle('dw-open')));
+
+// inquiry category buttons
+const SEL='bg-purple-50/80 border-[#580096] shadow-sm ring-2 ring-purple-600/20 text-[#580096]'.split(' '),UN='bg-slate-50/70 border-slate-200 hover:border-purple-300 hover:bg-slate-50 text-slate-700'.split(' ');
+const cats=$$('[id^="inquiry-category-btn-"]');const checkTpl=cats.map(b=>b.querySelector('.lucide-check')?.parentElement).find(Boolean)?.cloneNode(true);
+const hid=$('#collaboration-inquiry-section input[name=category]');
+const setCat=b=>cats.forEach(c=>{const on=c===b,row=c.firstElementChild,ic=row.firstElementChild;
+ c.classList.remove(...(on?UN:SEL));c.classList.add(...(on?SEL:UN));
+ ic.classList.remove(...(on?['bg-slate-200','text-slate-600']:['bg-[#580096]','text-white']));ic.classList.add(...(on?['bg-[#580096]','text-white']:['bg-slate-200','text-slate-600']));
+ let ck=row.children[1];if(!ck&&checkTpl){ck=checkTpl.cloneNode(true);row.appendChild(ck)}if(ck)ck.style.visibility=on?'visible':'hidden';
+ if(on&&hid)hid.value=c.id.replace('inquiry-category-btn-','')});
+cats.forEach(c=>c.addEventListener('click',()=>setCat(c)));
+
+// forms (preview: nothing is sent)
+$$('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();let m=f.querySelector('.dw-msg');if(!m){m=document.createElement('p');m.className='dw-msg';f.appendChild(m)}
+ if(!f.checkValidity()){m.textContent='필수 항목을 모두 입력해 주세요.';return}
+ if(!f.action||!/^https?:/.test(f.getAttribute('action')||'')){m.textContent='접수되었습니다.';return}
+ const b=f.querySelector('[type=submit],button:not([type=button])');if(b)b.disabled=true;m.textContent='보내는 중...';
+ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw 0;m.textContent='문의가 접수되었습니다. 빠르게 연락드릴게요!';f.reset()}).catch(()=>{m.textContent='전송에 실패했어요. 잠시 후 다시 시도해 주세요.'}).finally(()=>{if(b)b.disabled=false})}));
+$('#footer-admin-link')?.addEventListener('click',e=>e.preventDefault());
+
+// 무료특강 대기신청 (dingwitch-class 카드 화면과 동일)
+{const host=document.getElementById('fc-host');if(host){const R=host.attachShadow({mode:'open'});R.appendChild(document.getElementById('fc-tpl').content.cloneNode(true));
+/*FCJS*/
+}}
+
+// class modals
+const host=$('#dw-modal-host');let lastFocus=null;
+const close=()=>{host.innerHTML='';document.body.style.overflow='';lastFocus?.focus()};
+$$('[data-modal]').forEach(b=>b.addEventListener('click',()=>{lastFocus=b;host.innerHTML='';host.appendChild(document.getElementById('tpl-modal-'+b.dataset.modal).content.cloneNode(true));document.body.style.overflow='hidden';
+ const m=host.firstElementChild;m.addEventListener('click',e=>{if(e.target===m)close()});m.querySelector('[aria-label="Close modal"]')?.addEventListener('click',close);
+ m.querySelectorAll('[data-goto]').forEach(x=>x.addEventListener('click',()=>{close();go(x.dataset.goto)}));m.querySelector('button')?.focus()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&host.firstElementChild)close()});
+}
+</script>
+</body>
+</html>

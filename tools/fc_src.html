@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>딩마녀 무료특강 대기신청</title>
+<meta name="description" content="딩마녀의 디자인 비밀공방 무료특강 대기신청 — 로고디자인, 홈페이지 제작, 상세페이지, 유튜브 자동화">
+<meta property="og:title" content="딩마녀 무료특강 대기신청">
+<meta property="og:description" content="로고디자인 · 홈페이지 제작 · 상세페이지 · 유튜브 자동화. 일정이 열리면 가장 먼저 알려드려요.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/*
+VOICE   차분하고 자신감 있는 스튜디오 톤. 말은 짧게, 여백은 넉넉하게.
+IDEA    마녀의 비밀공방 작업대 — 검은 작업대 위에 놓인 네 개의 작업 카드.
+PICTURE 배경을 지운 딩마녀 캐릭터 + 카드마다 작업 도구를 그린 SVG.
+COLOUR  잉크 블랙 #0a0a0c, 화이트, 캐릭터의 라벤더 #b9a6ff 한 가지.
+TYPE    Pretendard 800/500. 4단계 크기. LAYOUT  히어로 → 2×2 카드 → 강사 → 진행방식 → 푸터. 600px 이하 1단.
+*/
+:root{color-scheme:dark;--bg:#0a0a0c;--s1:#131317;--s2:#1a1a20;--line:#26262e;--ink:#f4f3f8;--mute:#9c9aa8;--dim:#6c6a78;--acc:#b9a6ff;--acc2:#7c5cf0;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hd.on{border-color:var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--s2) var(--face) 50% 18%/190% no-repeat;border:1px solid var(--line)}
+.logo small{font-weight:500;color:var(--mute);font-size:14px}
+.nav{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.nav .kk{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--mute);background:var(--s1)}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(185,166,255,.18)}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:22px 0 22px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--mute)}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:30em;margin:0 0 34px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:99px;background:var(--ink);color:#0a0a0c;font-weight:700;font-size:16px;border:0;transition:transform .2s,background .2s}
+.cta:hover{background:var(--acc);transform:translateY(-2px)}
+.cta svg{width:18px;height:18px}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:56px;padding:0 10px;margin-left:8px;color:var(--mute);font-size:15px}
+.ghost:hover{color:var(--ink)}
+.stage{position:relative;aspect-ratio:1/1.08;max-width:520px;width:100%;justify-self:end}
+.stage::before{content:"";position:absolute;left:8%;right:8%;top:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(185,166,255,.32),rgba(124,92,240,.10) 55%,transparent 70%)}
+.stage .ring{position:absolute;left:4%;right:4%;top:10%;aspect-ratio:1;border:1px solid var(--line);border-radius:50%}
+.stage .ring.r2{left:16%;right:16%;top:22%;border-style:dashed;opacity:.6;animation:spin 60s linear infinite}
+.stage img{position:absolute;inset:0;margin:auto;height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:float 6s ease-in-out infinite}
+.stage .shadow{position:absolute;left:30%;right:30%;bottom:0;height:18px;border-radius:50%;background:rgba(124,92,240,.35);filter:blur(14px)}
+.spark{position:absolute;width:14px;height:14px;color:var(--acc)}
+.spark.a{top:12%;left:6%}.spark.b{top:40%;right:0;width:10px}.spark.c{bottom:22%;left:2%;width:9px;opacity:.6}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* tags strip */
+.strip{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;color:var(--dim);font-size:15px}
+.strip div{display:inline-flex;gap:40px;animation:mq 30s linear infinite;padding-left:40px}
+.strip span{display:inline-flex;align-items:center;gap:40px}
+.strip span::after{content:"✦";color:var(--acc);font-size:11px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section */
+.sec{padding:clamp(64px,9vw,120px) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.15;letter-spacing:-.04em;font-weight:800;margin:0;text-wrap:balance}
+.sh p{margin:0;color:var(--mute);max-width:26em}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:#3a3a46;transform:translateY(-4px)}
+.art{position:relative;aspect-ratio:16/10;background:var(--s2);border-bottom:1px solid var(--line);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art svg{transform:scale(1.04)}
+.art .no{position:absolute;top:16px;left:18px;font-size:13px;color:var(--dim);font-weight:600}
+.body{display:flex;flex-direction:column;gap:10px;padding:26px 26px 26px;flex:1}
+.cat{font-size:14px;color:var(--acc);font-weight:600}
+.body h3{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.3;letter-spacing:-.03em;font-weight:700}
+.body p{margin:0;color:var(--mute);font-size:15.5px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.meta span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.meta span.hot{color:#0a0a0c;background:var(--acc);border-color:var(--acc);font-weight:600}
+.wait{margin-top:4px;display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;transition:background .2s,color .2s,border-color .2s}
+.wait svg{width:20px;height:20px;transition:transform .2s}
+.wait:hover{background:var(--ink);color:#0a0a0c;border-color:var(--ink)}
+.wait:hover svg{transform:translateX(4px)}
+
+/* teacher */
+.teach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,5vw,64px);overflow:hidden;position:relative}
+.teach .pic{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a2340,#15131c 70%);overflow:hidden;max-width:340px;width:100%;border:1px solid var(--line)}
+.teach .pic img{position:absolute;left:50%;top:6%;width:120%;max-width:none;transform:translateX(-50%)}
+.teach h2{margin-bottom:16px}
+.teach p{color:var(--mute);margin:0 0 30px;max-width:32em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:20px 16px 0 0}
+.stats div+div{padding-left:20px;border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.04em;font-weight:800;line-height:1.1;white-space:nowrap}
+.stats b small{font-size:.5em;color:var(--mute);font-weight:600;margin-left:2px}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{border-top:1px solid var(--ink);padding-top:22px}
+.step h3{margin:0 0 8px;font-size:20px;letter-spacing:-.03em}
+.step h3::before{counter-increment:s;content:"Step " counter(s);display:block;font-size:14px;color:var(--acc);font-weight:600;margin-bottom:14px}
+.step p{margin:0;color:var(--mute);font-size:15.5px}
+.kakao{margin-top:clamp(40px,6vw,64px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 28px;border-radius:var(--r);background:var(--acc);color:#0a0a0c}
+.kakao h3{margin:0;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.03em}
+.kakao p{margin:4px 0 0;font-size:15px;opacity:.75}
+.kakao a{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:99px;background:#0a0a0c;color:var(--ink);font-weight:700;white-space:nowrap}
+
+.only{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:clamp(40px,6vw,80px) 0}
+.only .wrap{width:100%;max-width:1320px}
+.top{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.mark{position:relative;width:clamp(76px,8vw,92px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#d9d1ee;border:0;box-shadow:0 0 0 6px rgba(124,92,240,.12),0 20px 50px rgba(124,92,240,.25)}
+.mark img{width:100%;height:100%;object-fit:cover}
+.top h1{margin:22px 0 0;font-size:clamp(26px,3.4vw,40px);line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.top .sub{margin:10px 0 0;font-size:clamp(14px,1.3vw,16px);color:var(--mute)}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px}
+.art{aspect-ratio:16/9}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.body{gap:14px;padding:22px 20px 20px}
+.body h3{font-size:clamp(18px,1.6vw,21px)}
+.wait{height:52px;padding:0 18px;border:0;background:var(--acc2);color:#fff}
+.wait:hover{background:#9479ff;color:#fff;border-color:transparent}
+@media(max-width:1023px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.grid{gap:12px}.body{padding:14px 12px 12px;gap:10px}.body h3{font-size:16px}.wait{height:46px;padding:0 12px;font-size:14.5px;border-radius:12px}.wait svg{width:16px;height:16px}.card{border-radius:16px}}
+/* footer */
+.ft{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--dim);font-size:14px}
+.ft .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ft nav{display:flex;gap:20px;flex-wrap:wrap}
+.ft a:hover{color:var(--ink)}
+
+/* modal */
+.md{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
+.md.open{display:flex}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .25s}
+.sheet{position:relative;width:100%;max-width:560px;max-height:min(880px,calc(100dvh - 48px));overflow:auto;overscroll-behavior:contain;background:var(--s1);border:1px solid var(--line);border-radius:26px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.mh{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 26px 18px;background:var(--s1);border-bottom:1px solid var(--line)}
+.mh .cat{display:block;margin-bottom:4px}
+.mh h3{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.03em}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;margin:-6px -8px 0 0}
+.x:hover{background:var(--s2)}
+form{padding:22px 26px 28px;display:grid;gap:22px}
+.f label,.f .lb{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.req{color:var(--acc);margin-left:3px}
+.hint{display:block;font-size:13px;color:var(--dim);font-weight:400;margin-top:2px}
+input[type=text],input[type=tel],input[type=email]{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;transition:border-color .2s}
+input::placeholder{color:#55535f}
+input:focus{outline:none;border-color:var(--acc)}
+.f.err input{border-color:#ff7a8a}
+.f .em{display:none;color:#ff8a98;font-size:13px;margin-top:6px}
+.f.err .em{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:500;font-size:15px;color:var(--mute);cursor:pointer;transition:all .15s}
+.chips input:checked+label{background:var(--ink);color:#0a0a0c;border-color:var(--ink);font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.kk-box{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:12px;background:rgba(185,166,255,.08);border:1px solid rgba(185,166,255,.25);font-size:14px;color:var(--mute)}
+.kk-box b{color:var(--ink)}
+.kk-box a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:99px;background:var(--acc);color:#0a0a0c;font-weight:700;font-size:14px}
+#etc{margin-top:10px;display:none}
+.agree{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.agree+.agree{margin-top:-12px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:16px;cursor:pointer;margin:0!important;font-weight:600!important}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:1.5px solid #4a4856;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:all .15s}
+.ck input:checked{background:var(--acc);border-color:var(--acc)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid #0a0a0c;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.agree.err{border-color:#ff7a8a}
+details{border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+summary{padding:12px 16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;color:var(--dim)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;line-height:1}
+details[open] summary::after{content:"−"}
+details dl{margin:0;padding:0 16px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+details dt{color:var(--dim);white-space:nowrap}
+details dd{margin:0;color:var(--mute)}
+details .note{grid-column:1/-1;margin-top:6px}
+.ck-txt{font-size:14.5px;line-height:1.55}
+.ck-txt small{display:block;font-weight:400;color:var(--mute);margin-top:2px;font-size:13.5px}
+.submit{height:58px;border-radius:14px;border:0;background:var(--ink);color:#0a0a0c;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s}
+.submit:hover{background:var(--acc)}
+.submit[disabled]{opacity:.6;cursor:wait}
+.spin{width:18px;height:18px;border:2px solid rgba(0,0,0,.25);border-top-color:#0a0a0c;border-radius:50%;animation:spin .8s linear infinite;display:none}
+.submit[disabled] .spin{display:block}
+.fine{margin:-8px 0 0;font-size:13px;color:var(--dim);text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none;padding:40px 28px 36px;text-align:center}
+.done .av{width:120px;height:120px;margin:0 auto 20px;border-radius:50%;background:#d9d1ee;overflow:hidden;box-shadow:0 0 0 6px rgba(124,92,240,.12),0 20px 50px rgba(124,92,240,.25)}
+.done .av img{width:100%;height:100%;object-fit:cover}
+.done h3{font-size:24px;margin:0 0 10px;letter-spacing:-.03em}
+.done p{color:var(--mute);margin:0 0 8px}
+.done .cta{width:100%;justify-content:center}
+.md.ok form{display:none}.md.ok .done{display:block}.md.ok .mh{border-color:transparent}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:60;padding:14px 20px;border-radius:12px;background:#2a1418;color:#ffc2ca;border:1px solid #5a2630;font-size:14px;transition:all .3s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .nav a:not(.kk){display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:12px}
+  .stage{justify-self:center;max-width:380px;order:-1;margin-bottom:-8px}
+  .teach{grid-template-columns:1fr}
+  .teach .pic{max-width:220px}
+}
+@media(max-width:640px){
+  .grid,.steps{grid-template-columns:1fr}
+  .steps{gap:28px}
+  .hero{padding-top:20px}
+  .stage{max-width:300px}
+  h1{margin-top:16px}
+  .ghost{display:none}
+  .cta{width:100%;justify-content:center}
+  .body{padding:22px 20px 20px}
+  .stats div{padding:18px 8px 0 0}.stats div+div{padding-left:12px}
+  .stats span{font-size:12.5px}
+  .kakao{padding:22px}
+  .kakao a{width:100%;justify-content:center}
+  .md{padding:0;align-items:flex-end}
+  .sheet{max-width:none;border-radius:24px 24px 0 0;max-height:94dvh;border-bottom:0;animation:upm .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes upm{from{transform:translateY(100%)}}
+  .mh{padding:22px 20px 16px}
+  form{padding:20px 20px calc(28px + env(safe-area-inset-bottom))}
+  .mh::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#3a3946}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<main class="only">
+  <div class="wrap">
+    <div class="top">
+      <div class="mark"><img src="img/fc-0.webp" alt="딩마녀"></div>
+      <h1>딩마녀 무료특강 신청하기</h1>
+      <p class="sub">특강 일정이 잡히면 제일 먼저 연락드릴게요!💜</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <img class="src" src="img/fc-1.webp" alt="" hidden>
+  </div>
+</main>
+
+<!-- 신청 모달 -->
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="dim" data-close></div>
+  <div class="sheet">
+    <div class="mh">
+      <div><span class="cat" id="mCat">무료특강 대기신청</span><h3 id="mTitle">특강 제목</h3></div>
+      <button class="x" type="button" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <form id="fm" novalidate>
+      <input type="hidden" name="course" id="course">
+      <div class="hp" aria-hidden="true"><label>비워두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="f" data-f="name">
+        <label for="iName">이름 (닉네임)<span class="req">*</span></label>
+        <input type="text" id="iName" name="name" autocomplete="name" placeholder="홍길동" maxlength="40">
+        <div class="em">이름 또는 닉네임을 입력해 주세요.</div>
+      </div>
+      <div class="f" data-f="phone">
+        <label for="iPhone">연락처<span class="req">*</span><span class="hint">Zoom 링크를 이 번호로 보내드려요.</span></label>
+        <input type="tel" id="iPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+        <div class="em">연락처를 010-0000-0000 형식으로 입력해 주세요.</div>
+      </div>
+      <div class="f" data-f="email">
+        <label for="iEmail">이메일<span class="req">*</span></label>
+        <input type="email" id="iEmail" name="email" autocomplete="email" placeholder="example@naver.com" maxlength="80">
+        <div class="em">이메일 주소를 확인해 주세요.</div>
+      </div>
+
+
+      <div class="f" data-f="source">
+        <span class="lb">이번 특강을 어디서 알게 되셨나요?<span class="req">*</span></span>
+        <div class="chips" id="src"></div>
+        <input type="text" id="etc" name="sourceEtc" placeholder="어디서 알게 되셨는지 적어주세요" maxlength="60">
+        <div class="em">알게 된 경로를 선택해 주세요.</div>
+      </div>
+
+      <div>
+        <div class="agree" data-f="copy">
+          <label class="ck"><input type="checkbox" name="copyright" value="네">
+            <span class="ck-txt">강의 영상 복제·녹화·유통 금지에 동의합니다.<span class="req">*</span>
+            <small>강의 영상 복제 및 녹화, 유통은 저작권침해로 법적 처벌을 받으실 수 있습니다. 동의하지 않으시면 특강에 참여하실 수 없습니다.</small></span></label>
+        </div>
+        <div class="agree" data-f="privacy" style="margin-top:10px">
+          <label class="ck"><input type="checkbox" name="privacy" value="네">
+            <span class="ck-txt">개인정보 수집 및 이용에 동의합니다.<span class="req">*</span></span></label>
+          <details>
+            <summary>자세히 보기</summary>
+            <dl>
+              <dt>수집 주체</dt><dd>딩마녀, 딩마녀의 ‘부의 추월차선’ 비밀공방</dd>
+              <dt>수집 항목</dt><dd>성명, 연락처, 이메일</dd>
+              <dt>이용 목적</dt><dd>강의, 이벤트 홍보 및 창업, 컨설팅 정보 안내 (이메일, 문자, 톡채널)</dd>
+              <dt>보유 기간</dt><dd>수집일로부터 5년 (고객 동의 철회 시 지체 없이 파기)</dd>
+              <dt>위탁 업체</dt><dd>딩마녀, 딩마녀의 ‘부의 추월차선’ 비밀공방</dd>
+              <dt>위탁 업무</dt><dd>고객정보 저장 및 서버관리</dd>
+              <dd class="note">상기 동의를 거부할 권리가 있으나, 수집 및 이용에 동의하지 않을 경우 컨설팅 및 강의참여가 불가능합니다.</dd>
+            </dl>
+          </details>
+        </div>
+      </div>
+
+      <button class="submit" type="submit" id="sb"><span class="spin"></span><span id="sbt">대기 신청 완료하기</span></button>
+      <p class="fine">신청하기를 누르시면 개인정보 수집 및 이용에 동의한 것으로 간주됩니다.</p>
+    </form>
+
+    <div class="done" aria-live="polite">
+      <div class="av"><img src="img/fc-0.webp" alt="딩마녀"></div>
+      <h3>대기 신청이 완료됐어요!</h3>
+      <p id="doneTxt">일정이 확정되면 가장 먼저 이메일과 문자로 알려드릴게요.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ▼ 구글 Apps Script 웹 앱 URL을 여기에 붙여넣으세요 (가이드 참고) */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyBiRDwexvKxuwRlPVmtLC34ztboHRl90d2Yo4PJ3OY3koG7-XQVXZIQSawPQySSP02BA/exec';
+
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const C = {bg:'#1a1a20',p:'#ecebf3',l:'#2e2e38',a:'#b9a6ff',d:'#7c5cf0',m:'#5d5b6a'};
+
+const ART = {
+logo:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+  <defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="${C.l}" stroke-width=".6"/></pattern></defs>
+  <rect width="400" height="250" fill="url(#g1)"/>
+  <rect x="110" y="38" width="180" height="174" rx="4" fill="#111115" stroke="${C.l}"/>
+  <path d="M158 72h44c38 0 60 22 60 53s-22 53-60 53h-44z" fill="${C.a}"/>
+  <path d="M184 98h16c22 0 34 11 34 27s-12 27-34 27h-16z" fill="#111115"/>
+  <circle cx="226" cy="125" r="6" fill="${C.d}"/>
+  <g stroke="${C.p}" stroke-width="1.2" fill="none"><path d="M202 72c38 0 60 22 60 53" stroke-dasharray="3 3" opacity=".5"/><path d="M202 72h44M262 125v-40" /></g>
+  <g fill="#111115" stroke="${C.p}" stroke-width="1.5"><rect x="154" y="68" width="8" height="8"/><rect x="198" y="68" width="8" height="8"/><rect x="258" y="121" width="8" height="8" fill="${C.p}"/><rect x="154" y="174" width="8" height="8"/></g>
+  <circle cx="246" cy="72" r="4" fill="${C.p}"/><circle cx="262" cy="85" r="4" fill="${C.p}"/>
+  <path d="M300 150l30 44-12 2 7 15-7 3-7-15-9 8z" fill="${C.p}" stroke="#111115" stroke-width="2" stroke-linejoin="round"/>
+  <g transform="translate(110 222)"><rect width="22" height="12" rx="3" fill="${C.a}"/><rect x="28" width="22" height="12" rx="3" fill="${C.d}"/><rect x="56" width="22" height="12" rx="3" fill="${C.p}"/><rect x="84" width="22" height="12" rx="3" fill="#111115" stroke="${C.l}"/></g>
+</svg>`,
+web:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+  <rect x="48" y="34" width="304" height="200" rx="12" fill="#111115" stroke="${C.l}"/>
+  <path d="M48 46a12 12 0 0 1 12-12h280a12 12 0 0 1 12 12v12H48z" fill="#202028"/>
+  <g fill="${C.m}"><circle cx="64" cy="46" r="4"/><circle cx="78" cy="46" r="4"/><circle cx="92" cy="46" r="4"/></g>
+  <rect x="120" y="40" width="160" height="12" rx="6" fill="#111115"/>
+  <rect x="66" y="72" width="40" height="8" rx="4" fill="${C.p}"/>
+  <g fill="${C.m}"><rect x="230" y="73" width="22" height="6" rx="3"/><rect x="260" y="73" width="22" height="6" rx="3"/><rect x="290" y="73" width="22" height="6" rx="3"/></g>
+  <rect x="320" y="70" width="16" height="12" rx="6" fill="${C.a}"/>
+  <rect x="66" y="96" width="268" height="72" rx="8" fill="${C.a}"/>
+  <rect x="84" y="114" width="120" height="12" rx="3" fill="#111115"/><rect x="84" y="132" width="84" height="8" rx="3" fill="#111115" opacity=".5"/>
+  <rect x="84" y="148" width="44" height="10" rx="5" fill="#111115"/>
+  <circle cx="290" cy="132" r="22" fill="${C.d}"/><path d="M276 150l28-36" stroke="#111115" stroke-width="3"/>
+  <g fill="#202028"><rect x="66" y="180" width="82" height="40" rx="6"/><rect x="159" y="180" width="82" height="40" rx="6"/><rect x="252" y="180" width="82" height="40" rx="6"/></g>
+  <path d="M238 150l26 38-10 2 6 13-6 3-6-13-8 7z" fill="${C.p}" stroke="#111115" stroke-width="2" stroke-linejoin="round"/>
+</svg>`,
+detail:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+  <g opacity=".5"><rect x="44" y="70" width="80" height="150" rx="10" fill="#111115" stroke="${C.l}"/><rect x="54" y="82" width="60" height="44" rx="4" fill="#202028"/><rect x="54" y="134" width="44" height="6" rx="3" fill="${C.m}"/><rect x="54" y="146" width="56" height="6" rx="3" fill="${C.m}"/></g>
+  <g opacity=".5"><rect x="276" y="70" width="80" height="150" rx="10" fill="#111115" stroke="${C.l}"/><rect x="286" y="82" width="60" height="60" rx="4" fill="#202028"/><rect x="286" y="150" width="50" height="6" rx="3" fill="${C.m}"/></g>
+  <rect x="140" y="18" width="120" height="250" rx="18" fill="#111115" stroke="${C.p}" stroke-width="1.5"/>
+  <rect x="182" y="26" width="36" height="6" rx="3" fill="${C.l}"/>
+  <rect x="152" y="42" width="96" height="70" rx="6" fill="${C.a}"/>
+  <circle cx="200" cy="80" r="18" fill="${C.d}"/><rect x="190" y="58" width="20" height="8" rx="2" fill="${C.d}"/>
+  <rect x="152" y="122" width="74" height="9" rx="3" fill="${C.p}"/><rect x="152" y="137" width="96" height="5" rx="2.5" fill="${C.m}"/><rect x="152" y="147" width="80" height="5" rx="2.5" fill="${C.m}"/>
+  <g fill="${C.a}">${[0,1,2,3,4].map(i=>`<path transform="translate(${152+i*13} 162)" d="M5 0l1.5 3.4 3.5.4-2.6 2.4.7 3.6L5 8 1.9 9.8l.7-3.6L0 3.8l3.5-.4z"/>`).join('')}</g>
+  <rect x="152" y="180" width="45" height="34" rx="4" fill="#202028"/><rect x="203" y="180" width="45" height="34" rx="4" fill="#202028"/>
+  <rect x="152" y="224" width="96" height="20" rx="10" fill="${C.p}"/><rect x="180" y="231" width="40" height="6" rx="3" fill="#111115"/>
+  <rect x="268" y="40" width="3" height="80" rx="1.5" fill="${C.l}"/><rect x="268" y="52" width="3" height="26" rx="1.5" fill="${C.a}"/>
+</svg>`,
+youtube:`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet">
+  <rect x="40" y="44" width="100" height="128" rx="8" fill="#111115" stroke="${C.l}"/>
+  <rect x="54" y="60" width="50" height="7" rx="3" fill="${C.p}"/>
+  <g fill="${C.m}"><rect x="54" y="76" width="72" height="5" rx="2.5"/><rect x="54" y="88" width="62" height="5" rx="2.5"/><rect x="54" y="100" width="70" height="5" rx="2.5"/><rect x="54" y="112" width="48" height="5" rx="2.5"/></g>
+  <rect x="54" y="128" width="72" height="5" rx="2.5" fill="${C.a}"/><rect x="54" y="140" width="56" height="5" rx="2.5" fill="${C.a}"/>
+  <path d="M140 100c30 0 30-20 58-20" stroke="${C.a}" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+  <g transform="translate(150 70)"><path d="M10 0c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10C5.4 9.4 9.4 5.4 10 0z" fill="${C.a}"/></g>
+  <rect x="198" y="40" width="166" height="104" rx="10" fill="${C.a}"/>
+  <circle cx="281" cy="92" r="24" fill="#111115"/><path d="M274 80l20 12-20 12z" fill="${C.a}"/>
+  <rect x="198" y="158" width="166" height="56" rx="8" fill="#111115" stroke="${C.l}"/>
+  <g><rect x="208" y="168" width="40" height="14" rx="3" fill="${C.d}"/><rect x="252" y="168" width="58" height="14" rx="3" fill="${C.d}"/><rect x="314" y="168" width="40" height="14" rx="3" fill="${C.d}"/>
+  <rect x="208" y="188" width="70" height="14" rx="3" fill="${C.p}" opacity=".85"/><rect x="282" y="188" width="72" height="14" rx="3" fill="${C.p}" opacity=".85"/></g>
+  <rect x="276" y="162" width="2" height="46" fill="#ff6b7a"/><path d="M272 158h10l-5 6z" fill="#ff6b7a"/>
+  <g transform="translate(56 192)" fill="none" stroke="${C.p}" stroke-width="2"><circle cx="16" cy="16" r="6"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8"/></g>
+  <g transform="translate(96 200)" fill="none" stroke="${C.m}" stroke-width="2"><circle cx="10" cy="10" r="4"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></g>
+</svg>`
+};
+
+/* ▼ 카드 이미지: img에 이미지 주소(또는 파일명)를 넣으면 그 이미지로 바뀝니다. 비워두면 기본 일러스트 */
+const CLASSES = [
+  {id:'logo', img:'img/fc-2.webp',  cat:'로고디자인',   title:'AI시대, 로고디자이너로 수익 만드는 방법', desc:'AI로 딸깍 만든 로고가 아니라, 고객에게 서비스할 수 있는 수준의 로고를 만드는 법.', tags:['11.29 (일) 저녁 9시','Zoom']},
+  {id:'web', img:'img/fc-3.webp',   cat:'홈페이지 제작', title:'맡기고 싶어지는 홈페이지 만들기',          desc:'기획·디자인·제작까지, 병원·법무법인 홈페이지를 만들어 온 실무 흐름을 그대로.', tags:['일정 오픈 예정','Zoom']},
+  {id:'detail', img:'img/fc-4.webp',cat:'상세페이지',   title:'끝까지 스크롤하게 만드는 상세페이지',       desc:'구매를 결정하게 만드는 구성과 디자인 포인트를 사례로 짚어봅니다.',            tags:['일정 오픈 예정','Zoom']},
+  {id:'youtube', img:'img/fc-5.webp',cat:'유튜브 자동화',title:'Claude로 유튜브 기획·대본·편집 자동화',    desc:'채널을 처음 만드는 분도 AI로 기획부터 대본, 편집까지 한 번에 굴리는 방법.',     tags:['일정 오픈 예정','Zoom']}
+];
+const SOURCES = ['블로그','인스타그램','유튜브','스레드','황금지식카페','오픈카톡방','지인추천','기타'];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#grid').innerHTML = CLASSES.map((c,i)=>`
+  <article class="card">
+    <div class="art">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.cat)}" loading="lazy">` : ART[c.id]}</div>
+    <div class="body">
+      <h3>${esc(c.cat)}</h3>
+      <button class="wait" type="button" data-open="${c.id}">특강 대기하기 ${ARROW}</button>
+    </div>
+  </article>`).join('');
+
+$('#src').innerHTML = SOURCES.map((s,i)=>`<input type="radio" name="source" id="s${i}" value="${esc(s)}"><label for="s${i}">${esc(s)}</label>`).join('');
+
+const md = $('#md'), fm = $('#fm'), sheet = md.querySelector('.sheet');
+let lastFocus = null;
+
+function openModal(id){
+  const c = CLASSES.find(x=>x.id===id); if(!c) return;
+  lastFocus = document.activeElement;
+  $('#course').value = c.id;
+  $('#mCat').textContent = c.cat + ' 무료특강 · 대기신청';
+  $('#mTitle').textContent = c.title;
+  md.classList.remove('ok');
+  fm.querySelectorAll('.err').forEach(e=>e.classList.remove('err'));
+  md.hidden = false; md.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  sheet.scrollTop = 0;
+  setTimeout(()=>{ if(matchMedia('(min-width:641px)').matches) $('#iName').focus(); else md.querySelector('.x').focus(); }, 60);
+}
+function closeModal(){
+  md.classList.remove('open'); md.hidden = true;
+  document.body.style.overflow = '';
+  if(md.classList.contains('ok')){ fm.reset(); $('#etc').style.display='none'; }
+  lastFocus && lastFocus.focus();
+}
+document.addEventListener('click', e=>{
+  const o = e.target.closest('[data-open]'); if(o){ openModal(o.dataset.open); return; }
+  if(e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown', e=>{
+  if(!md.classList.contains('open')) return;
+  if(e.key==='Escape') closeModal();
+  if(e.key==='Tab'){
+    const f=[...sheet.querySelectorAll('a[href],button,input:not([type=hidden]):not([tabindex="-1"]),summary')].filter(el=>el.offsetParent!==null);
+    if(!f.length) return;
+    if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* 연락처 자동 하이픈 */
+$('#iPhone').addEventListener('input', e=>{
+  const d = e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value = d.length<4 ? d : d.length<8 ? d.slice(0,3)+'-'+d.slice(3) : d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
+});
+fm.addEventListener('change', e=>{
+  if(e.target.name==='source'){ const on = e.target.value==='기타'; $('#etc').style.display = on?'block':'none'; if(on) $('#etc').focus(); }
+  const f = e.target.closest('[data-f]'); f && f.classList.remove('err');
+});
+fm.addEventListener('input', e=>{ const f=e.target.closest('[data-f]'); f && f.classList.remove('err'); });
+
+function validate(){
+  const v = Object.fromEntries(new FormData(fm));
+  const bad = [];
+  if(!(v.name||'').trim()) bad.push('name');
+  if(!/^01[016789]-?\d{3,4}-?\d{4}$/.test(v.phone||'')) bad.push('phone');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email||'').trim())) bad.push('email');
+  if(!v.source) bad.push('source');
+  if(!v.copyright) bad.push('copy');
+  if(!v.privacy) bad.push('privacy');
+  bad.forEach(k=>fm.querySelector(`[data-f="${k}"]`).classList.add('err'));
+  if(bad.length){ const el = fm.querySelector(`[data-f="${bad[0]}"]`); el.scrollIntoView({block:'center',behavior:'smooth'}); const i=el.querySelector('input:not([type=radio])'); i && i.type!=='checkbox' && i.focus({preventScroll:true}); }
+  return bad.length ? null : v;
+}
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),3200); }
+
+fm.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const v = validate(); if(!v) return;
+  if(v.website) return;                          // 스팸봇 차단
+  const c = CLASSES.find(x=>x.id===v.course);
+  const data = new URLSearchParams({
+    course: v.course, courseName: c ? c.cat : '',
+    name: v.name.trim(), phone: v.phone, email: v.email.trim(),
+    source: v.source==='기타' && (v.sourceEtc||'').trim() ? '기타: '+v.sourceEtc.trim() : v.source,
+    copyright: v.copyright, privacy: v.privacy, page: location.href
+  });
+  const sb = $('#sb'); sb.disabled = true; $('#sbt').textContent = '신청하는 중…';
+  try{
+    if(SCRIPT_URL){
+      await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:data});
+    } else {
+      await new Promise(r=>setTimeout(r,700));
+      console.warn('SCRIPT_URL이 비어 있어 미리보기 모드로 동작합니다. 데이터는 저장되지 않았습니다.', Object.fromEntries(data));
+    }
+    md.classList.add('ok'); sheet.scrollTop = 0;
+  }catch(err){
+    toast('네트워크 오류로 신청되지 않았어요. 잠시 후 다시 시도해 주세요.');
+  }finally{
+    sb.disabled = false; $('#sbt').textContent = '대기 신청 완료하기';
+  }
+});
+
+const W=document.querySelector('img.src').src;document.querySelectorAll('[data-witch]').forEach(i=>i.src=W);
+}
+</script>
+</body>
+</html>
