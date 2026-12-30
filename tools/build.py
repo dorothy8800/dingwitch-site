@@ -63,7 +63,7 @@ nav.append(req)
 s.find(id='mobile-menu-toggle-btn').parent.insert(0, BeautifulSoup('<button id="mobile-request-btn" class="dw-req-btn dw-req-sm">디자인 의뢰하기</button>', 'html.parser'))
 
 # stats: show cards (count-up runs in script)
-for sid, val in [('stat-card-students', '500'), ('stat-card-rating', '4.9'), ('stat-card-followers', '1만'), ('stat-card-projects', '120')]:
+for sid, val in [('stat-card-students', '600'), ('stat-card-rating', '4.9'), ('stat-card-followers', '1만'), ('stat-card-projects', '200')]:
     c = s.find(id=sid); c['style'] = 'opacity: 1;'
     for t in c.find_all(string=True):
         if t.strip() in ('0', '0.0'):
@@ -100,7 +100,7 @@ ab = s.find(id='about')
 rows = [d for d in ab.find_all('div') if d.get('class') and 'items-start' in d['class'] and 'gap-4' in d['class']]
 texts = [
  '저는 <strong class="text-[#580096] font-semibold">15년</strong> 동안 방송국 디자이너로 일하며,<br/>새벽 4시에 일어나 로고디자인 부업을 시작했어요.',
- '크몽에서 <strong class="text-[#580096] font-semibold">누적 175건 이상의 프로젝트</strong>를 진행하며 부업이 사업이 되었고,<br/>지금은 <strong class="text-[#580096] font-semibold">500명 이상의 수강생</strong>과 함께 성장하고 있어요.',
+ '크몽에서 <strong class="text-[#580096] font-semibold">누적 200여 건의 프로젝트</strong>를 진행하며 부업이 사업이 되었고,<br/>지금은 <strong class="text-[#580096] font-semibold">600명 이상의 수강생</strong>과 함께 성장하고 있어요.',
  '<div class="space-y-1"><p>제 경험이 누군가의 시작을 도울 수 있다는 걸 알고 강의를 시작했어요.</p><p class="text-[#580096] font-semibold">당신의 가능성을 딩마녀가 진심으로 응원합니다.</p></div>']
 keep = [rows[0], rows[2], rows[4]]
 for r in (rows[1], rows[3]): r.decompose()
